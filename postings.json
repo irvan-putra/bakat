@@ -1,0 +1,66 @@
+{
+  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it.",
+  "checked": "2026-12-09",
+  "audiences": [
+    {
+      "id": "engineers",
+      "label": "engineers"
+    },
+    {
+      "id": "data",
+      "label": "data"
+    },
+    {
+      "id": "security",
+      "label": "security"
+    },
+    {
+      "id": "students",
+      "label": "students"
+    }
+  ],
+  "postings": [
+    {
+      "id": "iccom-referral-2026-12",
+      "org": "iCCom (Indonesia Cloud Community)",
+      "headline": "cloud, data and security roles through iCCom's referral program",
+      "roles": [
+        {
+          "name": "Cloud Engineer",
+          "audience": "engineers"
+        },
+        {
+          "name": "Developer",
+          "audience": "engineers"
+        },
+        {
+          "name": "Cloud Data Engineer",
+          "audience": "data"
+        },
+        {
+          "name": "Data Engineer",
+          "audience": "data"
+        },
+        {
+          "name": "Cyber Security Analyst",
+          "audience": "security"
+        },
+        {
+          "name": "Technical Trainee (SMK)",
+          "audience": "students"
+        }
+      ],
+      "where": "Indonesia (the post names no city)",
+      "kind": "referral program",
+      "apply_url": "https://docs.google.com/forms/d/e/1FAIpQLSf0pPAJaNkz7uAISEQR-I5b5To_e8RtGufojpbSO_4K6NjHkw/viewform",
+      "apply_label": "upload your CV",
+      "source_url": "https://www.instagram.com/reel/Dgo-mqgSkPy/",
+      "source_label": "Instagram reel by @id_cloudcommunity",
+      "source_note": "posted 2026-12-07 (Instagram showed 2d when checked on 2026-12-09); shared with irvan 2026-12-09",
+      "seen": "2026-12-09",
+      "closes": null,
+      "note": "iCCom collects CVs and refers candidates to its partner companies, so the roles belong to those partners, not to iCCom itself. The post gives no closing date, and the apply form asks for a Google sign-in before it shows the questions.",
+      "posted": "2026-12-07"
+    }
+  ]
+}
