@@ -147,7 +147,7 @@ h1{font-size:1.3rem}
 </head>
 <body>
 <h1>bakat</h1>
-<p class="sub">public job postings, calls for papers (cfp) and capture-the-flag competitions (ctf) for engineers, data and security people - each one links back to where it came from. applying, submitting and playing all happen at the source, never here.</p>
+<p class="sub">public listing where to apply for your talent - each one links back to where it came from.</p>
 <div class="chips" id="tabs">__TABS__</div>
 __LEGEND__
 <div id="list">
