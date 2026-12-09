@@ -5,7 +5,7 @@ for engineers, data and security people, in one list - each entry links back to
 where it came from.
 
 live site: https://vanipy.com/bakat/ (tabs: engineers · data · security ·
-students · cfp · ctf)
+students · cfp · ctf · hackathon)
 
 bakat is a list, not a recruiter or an events desk. it gathers postings that
 people and communities publish publicly, keeps the source link next to every
@@ -15,7 +15,7 @@ organiser.
 
 ## what the tabs mean
 
-the first four tabs are who a job is for. the last two are a different kind of
+the first four tabs are who a job is for. the last three are a different kind of
 opportunity, so they get their own tabs:
 
 - **engineers**, **data**, **security**, **students** - job postings, split by
@@ -26,6 +26,8 @@ opportunity, so they get their own tabs:
   submission deadline.
 - **ctf** - capture the flag. a security competition where you hunt for planted
   flaws and collect flags for points. usually a date range, sometimes online.
+- **hackathon** - a time-limited event where people build a project, often in
+  teams.
 
 a tab with nothing in it says so. bakat only lists postings it has actually
 seen, so an empty tab stays empty instead of showing something made up.
@@ -95,7 +97,7 @@ deadline that matters:
 ```
 
 every `audience` and `audiences` value must be an id in `audiences`
-(`engineers`, `data`, `security`, `students`, `cfp`, `ctf`). add an audience
+(`engineers`, `data`, `security`, `students`, `cfp`, `ctf`, `hackathon`). add an audience
 there if a posting needs a new one, with a `gloss` line if the label is not
 plain english - that gloss is what the page prints under the tabs.
 
@@ -104,9 +106,9 @@ plain english - that gloss is what the page prints under the tabs.
 - **one source, one entry so far.** the first entry (2026-12-09) is the iCCom
   referral program: iCCom collects CVs and refers candidates to its partner
   companies, so those roles belong to the partners, not to iCCom.
-- **the cfp and ctf tabs are empty.** no call for papers and no competition has
-  been listed yet. they are there so the first one has a home, not because
-  something is coming.
+- **the cfp, ctf and hackathon tabs are empty.** no call for papers, competition
+  or hackathon has been listed yet. they are there so the first one has a home,
+  not because something is coming.
 - **best effort.** a posting that is not shared with Irvan does not appear. this
   is a personal list, not a job board with coverage.
 - **audience mapping is a judgment call.** which tab a role belongs in was

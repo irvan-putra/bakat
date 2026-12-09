@@ -1,5 +1,5 @@
 {
-  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles (jobs) or through its own audiences list (a cfp or a ctf, which has no roles).",
+  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles (jobs) or through its own audiences list (a cfp, ctf or hackathon, which has no roles).",
   "checked": "2026-12-09",
   "audiences": [
     {
@@ -27,6 +27,11 @@
       "id": "ctf",
       "label": "ctf",
       "gloss": "capture the flag: a security competition where you hunt for planted flaws and collect flags for points."
+    },
+    {
+      "id": "hackathon",
+      "label": "hackathon",
+      "gloss": "a time-limited event where people build a project, often in teams."
     }
   ],
   "postings": [
