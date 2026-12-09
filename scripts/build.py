@@ -102,8 +102,8 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bakat - jobs, cfp and ctf for engineers, data and security people</title>
-<meta name="description" content="public job postings, calls for papers (cfp) and capture-the-flag competitions (ctf) for engineers, data and security people, each one linked back to where it came from. a list, not a recruiter.">
+<title>bakat - jobs, cfp, ctf and hackathons</title>
+<meta name="description" content="public listings for jobs, calls for papers (cfp), capture-the-flag competitions (ctf) and hackathons, each linked back to where it came from.">
 <style>
 :root{--bg:#0e0f13;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--dim:#9aa3b2;--accent:#7ee0a3;--accent2:#7ec3e0;--warn:#e0b47e}
 *{box-sizing:border-box;margin:0}
