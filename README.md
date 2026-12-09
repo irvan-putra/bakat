@@ -1,11 +1,12 @@
 # bakat
 
-job postings, calls for papers (cfp) and capture-the-flag competitions (ctf)
-for engineers, data and security people, in one list - each entry links back to
-where it came from.
+public listings for jobs and opportunities. audience filters say who it is for;
+type filters say what kind of opportunity it is. every entry links back to its
+source.
 
-live site: https://vanipy.com/bakat/ (tabs: engineers · data · security ·
-students · cfp · ctf · hackathon)
+live site: https://vanipy.com/bakat/ (audience chips: engineers · data ·
+security · students; type chips: job · cfp · ctf · hackathon · scholarship / beasiswa ·
+grant / project funding · paid open source · bug bounty)
 
 bakat is a list, not a recruiter or an events desk. it gathers postings that
 people and communities publish publicly, keeps the source link next to every
@@ -13,29 +14,34 @@ entry, and sends you to the source to apply, submit or sign up. it does not take
 applications, does not collect a CV, and does not stand between you and the
 organiser.
 
-## what the tabs mean
+## audience and type filters
 
-the first four tabs are who a job is for. the last three are a different kind of
-opportunity, so they get their own tabs:
+The first row narrows by audience: **engineers**, **data**, **security** and
+**students**. The second row narrows by opportunity type: **job**, **cfp**,
+**ctf**, **hackathon**, **scholarship / beasiswa**, **grant / project funding**,
+**paid open source** and **bug bounty**. Selecting one from each row combines the filters;
+select the same chip again to clear it. The glosses under the chips explain the
+acronyms and less familiar types.
 
-- **engineers**, **data**, **security**, **students** - job postings, split by
-  the work the role is in, with `students` for traineeships and roles open to
-  people still studying.
-- **cfp** - call for papers. an open invitation to send a talk, workshop or
-  proposal to an event or a publication. the entry's closing date is the
-  submission deadline.
-- **ctf** - capture the flag. a security competition where you hunt for planted
-  flaws and collect flags for points. usually a date range, sometimes online.
+- **cfp** - call for papers: an open invitation to send a talk, workshop or
+  proposal to an event or a publication.
+- **ctf** - capture the flag: a security competition where you hunt for planted
+  flaws and collect flags for points.
 - **hackathon** - a time-limited event where people build a project, often in
   teams.
+- **scholarship / beasiswa** - financial support for a student's education or study.
+- **grant / project funding** - money to support a project.
+- **paid open source** - open-source programs that pay contributors a stipend,
+  such as GSoC.
+- **bug bounty** - a security program that rewards valid vulnerability reports.
 
-a tab with nothing in it says so. bakat only lists postings it has actually
-seen, so an empty tab stays empty instead of showing something made up.
+When a selected audience/type combination has no matching listings, the page
+says so. bakat only lists opportunities it has actually seen, so empty filters
+stay empty instead of showing something made up.
 
 ## how it works
 
-- `postings.json` holds every entry: the org, the roles or the tab it belongs
-  to, where it is, the apply link and the source link
+- `postings.json` holds each entry: the org, its type, the roles and/or audience, location, apply link and source link
 - `scripts/build.py` (python 3, standard library only, no network) renders
   `site/index.html` from it, and refuses to build an entry that is missing its
   apply or source link, or that would belong to no tab at all
@@ -62,6 +68,7 @@ entry looks like this:
   "id": "iccom-referral-2026-12",
   "org": "iCCom (Indonesia Cloud Community)",
   "headline": "cloud, data and security roles through iCCom's referral program",
+  "type": "job",
   "roles": [{"name": "Cloud Engineer", "audience": "engineers"}],
   "where": "Indonesia (the post names no city)",
   "kind": "referral program",
@@ -75,15 +82,16 @@ entry looks like this:
 }
 ```
 
-a cfp or a ctf has no roles, so it names its tab directly, and `closes` is the
-deadline that matters:
+non-job types have no role chips, but carry an audience list so the audience
+filter can still narrow them. `closes` is the deadline that matters:
 
 ```json
 {
   "id": "example-cfp-2027",
   "org": "an event",
   "headline": "call for papers: talks and workshops",
-  "audiences": ["cfp"],
+  "type": "cfp",
+  "audiences": ["security"],
   "where": "online or the venue",
   "kind": "call for papers",
   "apply_url": "https://...",
@@ -96,23 +104,25 @@ deadline that matters:
 }
 ```
 
-every `audience` and `audiences` value must be an id in `audiences`
-(`engineers`, `data`, `security`, `students`, `cfp`, `ctf`, `hackathon`). add an audience
-there if a posting needs a new one, with a `gloss` line if the label is not
-plain english - that gloss is what the page prints under the tabs.
+Every posting type must be an id in `types` (`job`, `cfp`, `ctf`, `hackathon`,
+`scholarship`, `project-funding`, `paid-open-source`, `bug-bounty`). Every role
+audience and non-job `audiences` entry must be an id in the audience list
+(`engineers`, `data`, `security`, `students`). A job needs at least one role with an audience. A non-job opportunity needs
+an `audiences` list so it can be filtered within the audience row. Add a gloss
+to a type in `types`; the page prints it under the chips.
 
 ## honest limits
 
 - **one source, one entry so far.** the first entry (2026-12-09) is the iCCom
   referral program: iCCom collects CVs and refers candidates to its partner
   companies, so those roles belong to the partners, not to iCCom.
-- **the cfp, ctf and hackathon tabs are empty.** no call for papers, competition
-  or hackathon has been listed yet. they are there so the first one has a home,
-  not because something is coming.
+- **only the job type has a listing.** cfp, ctf, hackathon, scholarship, project
+  funding, paid open source and bug bounty are empty until a real source is
+  added. no example listings are made up to fill them.
 - **best effort.** a posting that is not shared with Irvan does not appear. this
   is a personal list, not a job board with coverage.
-- **audience mapping is a judgment call.** which tab a role belongs in was
-  decided when it was listed, not by the employer.
+- **audience mapping is a judgment call.** which audience an opportunity belongs
+  in is decided when it is listed, not by the employer.
 - **no closing dates unless the post gives one.** entries without one say so
   rather than guessing.
 - **links rot.** when a source or form disappears, the entry is removed rather

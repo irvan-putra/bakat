@@ -1,5 +1,5 @@
 {
-  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles (jobs) or through its own audiences list (a cfp, ctf or hackathon, which has no roles).",
+  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles and audience (for jobs) and its `type` (job, cfp, ctf, hackathon, scholarship, project funding, paid open source or bug bounty).",
   "checked": "2026-12-09",
   "audiences": [
     {
@@ -17,21 +17,6 @@
     {
       "id": "students",
       "label": "students"
-    },
-    {
-      "id": "cfp",
-      "label": "cfp",
-      "gloss": "call for papers: an open invitation to send a talk, workshop or proposal to an event or a publication."
-    },
-    {
-      "id": "ctf",
-      "label": "ctf",
-      "gloss": "capture the flag: a security competition where you hunt for planted flaws and collect flags for points."
-    },
-    {
-      "id": "hackathon",
-      "label": "hackathon",
-      "gloss": "a time-limited event where people build a project, often in teams."
     }
   ],
   "postings": [
@@ -75,7 +60,50 @@
       "posted": "2026-12-07",
       "seen": "2026-12-09",
       "closes": null,
-      "note": "iCCom collects CVs and refers candidates to its partner companies, so the roles belong to those partners, not to iCCom itself. The post gives no closing date, and the apply form asks for a Google sign-in before it shows the questions."
+      "note": "iCCom collects CVs and refers candidates to its partner companies, so the roles belong to those partners, not to iCCom itself. The post gives no closing date, and the apply form asks for a Google sign-in before it shows the questions.",
+      "type": "job"
+    }
+  ],
+  "types": [
+    {
+      "id": "job",
+      "label": "job",
+      "gloss": "paid work in a role; the audience chips narrow jobs by field or student eligibility."
+    },
+    {
+      "id": "cfp",
+      "label": "cfp",
+      "gloss": "call for papers: an open invitation to send a talk, workshop or proposal to an event or a publication."
+    },
+    {
+      "id": "ctf",
+      "label": "ctf",
+      "gloss": "capture the flag: a security competition where you hunt for planted flaws and collect flags for points."
+    },
+    {
+      "id": "hackathon",
+      "label": "hackathon",
+      "gloss": "a time-limited event where people build a project, often in teams."
+    },
+    {
+      "id": "scholarship",
+      "label": "scholarship / beasiswa",
+      "gloss": "financial support for a student’s education or study."
+    },
+    {
+      "id": "project-funding",
+      "label": "grant / project funding",
+      "gloss": "money or a grant to support a project."
+    },
+    {
+      "id": "paid-open-source",
+      "label": "paid open source",
+      "gloss": "open-source programs that pay contributors a stipend, such as GSoC."
+    },
+    {
+      "id": "bug-bounty",
+      "label": "bug bounty",
+      "gloss": "a security program that rewards valid vulnerability reports."
     }
   ]
 }
