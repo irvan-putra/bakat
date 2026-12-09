@@ -45,7 +45,7 @@ def card(posting):
     note_html = '<p class="n">%s</p>' % esc(note) if note else ""
     roles_html = '<div class="roles">%s</div>' % chips if chips else ""
     return """
-<article class="ev" data-aud="%s">
+<article class="ev" data-aud="%s" data-type="%s">
   <div class="b">
     <div class="t">%s</div>
     <div class="m">%s &middot; %s &middot; %s %s</div>
@@ -59,6 +59,7 @@ def card(posting):
   </div>
 </article>""" % (
         esc(" ".join(posting_audiences(posting))),
+        esc(posting.get("type", "job")),
         esc(posting["headline"]),
         esc(posting["org"]),
         esc(posting.get("kind", "")),
@@ -76,20 +77,30 @@ def card(posting):
 
 def render(data):
     audiences = data.get("audiences", [])
+    types = data.get("types", [])
     postings = data.get("postings", [])
-    tabs = ['<button class="chip on" data-aud="all">all</button>']
-    for a in audiences:
-        tabs.append('<button class="chip" data-aud="%s">%s</button>' % (esc(a["id"]), esc(a["label"])))
-    legend = "".join(
-        '<p><b>%s</b> - %s</p>' % (esc(a["label"]), esc(a["gloss"]))
+    if types and not any(t["id"] == "job" for t in types):
+        raise ValueError("types must include job")
+    audience_chips = "".join(
+        '<button class="chip" data-aud="%s">%s</button>' % (esc(a["id"]), esc(a["label"]))
         for a in audiences
-        if a.get("gloss")
+    )
+    type_chips = "".join(
+        '<button class="chip%s" data-type="%s">%s</button>'
+        % (" on" if t["id"] == "job" else "", esc(t["id"]), esc(t["label"]))
+        for t in types
+    )
+    legend = "".join(
+        '<p><b>%s</b> - %s</p>' % (esc(t["label"]), esc(t["gloss"]))
+        for t in types
+        if t.get("gloss")
     )
     legend_html = '<div class="legend">%s</div>' % legend if legend else ""
     cards = "\n".join(card(p) for p in postings)
     if not cards:
         cards = '<div class="empty">nothing listed yet. bakat only lists postings it has actually seen.</div>'
-    page = PAGE.replace("__TABS__", "".join(tabs))
+    page = PAGE.replace("__AUDIENCE_CHIPS__", audience_chips)
+    page = page.replace("__TYPE_CHIPS__", type_chips)
     page = page.replace("__LEGEND__", legend_html)
     page = page.replace("__CARDS__", cards)
     page = page.replace("__COUNT__", str(len(postings)))
@@ -102,8 +113,8 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bakat - jobs, cfp, ctf and hackathons</title>
-<meta name="description" content="public listings for jobs, calls for papers (cfp), capture-the-flag competitions (ctf) and hackathons, each linked back to where it came from.">
+<title>bakat - jobs and opportunities</title>
+<meta name="description" content="public listings for jobs and opportunities, each linked back to where it came from.">
 <style>
 :root{--bg:#0e0f13;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--dim:#9aa3b2;--accent:#7ee0a3;--accent2:#7ec3e0;--warn:#e0b47e}
 *{box-sizing:border-box;margin:0}
@@ -114,6 +125,8 @@ h1 small{font-size:.62em;letter-spacing:0;color:var(--dim);font-weight:400;white
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 .5rem}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;padding:5px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
 .chip.on{color:#0c0d10;background:var(--accent2);border-color:var(--accent2);font-weight:600}
+.filter-label{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin:.25rem 0 .15rem}
+.filter-help{color:var(--dim);font-size:.75rem;margin:0 0 .45rem}
 .legend{color:var(--dim);font-size:.78rem;margin:0 0 1rem;padding-left:2px}
 .legend p{margin:.15rem 0}
 .legend b{color:var(--accent2);font-weight:600}
@@ -130,6 +143,7 @@ h1 small{font-size:.62em;letter-spacing:0;color:var(--dim);font-weight:400;white
 .tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px;color:var(--dim)}
 .tag.tbd{color:var(--warn);border-color:var(--warn)}
 .empty{color:var(--dim);background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center}
+.empty[hidden]{display:none}
 footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
 footer p{margin:.4rem 0}
 footer a{color:var(--accent2);text-decoration:none}
@@ -150,12 +164,16 @@ h1 small{font-size:.62em}
 <body>
 <h1>bakat <small>(talent in Indonesian)</small></h1>
 <p class="sub">public listing where to apply for your talent - each one links back to where it came from.</p>
-<div class="chips" id="tabs">__TABS__</div>
+<p class="filter-label">audience</p>
+<div class="chips" id="audiences">__AUDIENCE_CHIPS__</div>
+<p class="filter-label">type</p>
+<div class="chips" id="types">__TYPE_CHIPS__</div>
+<p class="filter-help">choose one chip from either row to filter, or one in each row to combine. tap a selected chip again to clear it.</p>
 __LEGEND__
 <div id="list">
 __CARDS__
 </div>
-<div class="empty" id="empty" hidden>nothing listed here yet. bakat only lists postings it has actually seen, and nothing has come in for this tab so far.</div>
+<div class="empty" id="empty" hidden>nothing listed here yet. bakat only lists opportunities it has actually seen; no listings match these filters.</div>
 <footer>
 <p>bakat is a list, not a recruiter or an events desk. it does not take applications, submissions or sign-ups, and nothing here is checked with the organiser: a posting can close, change or go stale without this page knowing.</p>
 <p>entries are listed by instinct, an ai assistant, from public posts. __COUNT__ posting(s), last looked at __CHECKED__. spot something wrong? <a href="https://github.com/irvan-putra/bakat/issues">open an issue</a>.</p>
@@ -163,34 +181,52 @@ __CARDS__
 </footer>
 <script>
 (function(){
-  var tabs = document.getElementById('tabs');
+  var audienceRow = document.getElementById('audiences');
+  var typeRow = document.getElementById('types');
   var list = document.getElementById('list');
   var empty = document.getElementById('empty');
   var cards = [].slice.call(list.querySelectorAll('.ev'));
-  function apply(aud){
+  var selectedAudience = '';
+  var selectedType = 'job';
+  function apply(){
     var shown = 0;
     cards.forEach(function(c){
       var auds = (c.getAttribute('data-aud')||'').split(' ');
-      var on = (aud === 'all' || auds.indexOf(aud) > -1);
+      var audienceMatch = !selectedAudience || auds.indexOf(selectedAudience) > -1;
+      var typeMatch = !selectedType || c.getAttribute('data-type') === selectedType;
+      var on = audienceMatch && typeMatch;
       c.style.display = on ? '' : 'none';
       if (on) { shown++; }
       [].forEach.call(c.querySelectorAll('.role'), function(r){
-        r.style.display = (aud === 'all' || r.getAttribute('data-aud') === aud) ? '' : 'none';
+        r.style.display = (!selectedAudience || r.getAttribute('data-aud') === selectedAudience) ? '' : 'none';
       });
     });
-    if (cards.length) { empty.hidden = shown > 0; }
-    [].forEach.call(tabs.querySelectorAll('.chip'), function(chip){
-      chip.classList.toggle('on', chip.getAttribute('data-aud') === aud);
+    empty.hidden = shown > 0;
+    empty.textContent = shown ? '' : 'nothing listed here yet. bakat only lists opportunities it has actually seen; no listings match these filters.';
+    [].forEach.call(audienceRow.querySelectorAll('.chip'), function(chip){
+      chip.classList.toggle('on', chip.getAttribute('data-aud') === selectedAudience);
     });
-    if (aud === 'all') { history.replaceState(null, '', location.pathname); }
-    else { history.replaceState(null, '', '#' + aud); }
+    [].forEach.call(typeRow.querySelectorAll('.chip'), function(chip){
+      chip.classList.toggle('on', chip.getAttribute('data-type') === selectedType);
+    });
   }
-  tabs.addEventListener('click', function(e){
+  audienceRow.addEventListener('click', function(e){
     var chip = e.target.closest('.chip');
-    if (chip) apply(chip.getAttribute('data-aud'));
+    if (chip) {
+      var next = chip.getAttribute('data-aud');
+      selectedAudience = selectedAudience === next ? '' : next;
+      apply();
+    }
   });
-  var start = (location.hash || '').replace('#','');
-  if (start) apply(start);
+  typeRow.addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if (chip) {
+      var next = chip.getAttribute('data-type');
+      selectedType = selectedType === next ? '' : next;
+      apply();
+    }
+  });
+  apply();
 })();
 </script>
 </body>
@@ -202,10 +238,15 @@ def main():
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
     ids = {a["id"] for a in data.get("audiences", [])}
+    type_ids = {t["id"] for t in data.get("types", [])}
     for posting in data.get("postings", []):
         for key in ("id", "org", "headline", "apply_url", "source_url"):
             if not posting.get(key):
                 raise SystemExit("posting %r is missing %s" % (posting.get("id", "?"), key))
+        posting_type = posting.get("type", "job")
+        if posting_type not in type_ids:
+            raise SystemExit("posting %r has type %r, which is not in types"
+                             % (posting.get("id", "?"), posting_type))
         for aud in posting.get("audiences", []):
             if aud not in ids:
                 raise SystemExit("posting %r has audience %r, which is not in audiences"
@@ -216,8 +257,14 @@ def main():
                     "posting %r role %r has audience %r, which is not in audiences"
                     % (posting.get("id", "?"), role.get("name"), role.get("audience"))
                 )
-        if not posting.get("roles") and not posting.get("audiences"):
-            raise SystemExit("posting %r has no roles and no audiences, so no tab would show it"
+        if posting_type == "job" and not posting.get("roles"):
+            raise SystemExit("job posting %r has no roles, so no audience chip would show it"
+                             % posting.get("id", "?"))
+        if posting_type == "job" and not posting_audiences(posting):
+            raise SystemExit("job posting %r has no audience, so no audience chip would show it"
+                             % posting.get("id", "?"))
+        if posting_type != "job" and not posting.get("audiences"):
+            raise SystemExit("non-job posting %r has no audiences, so no audience filter could show it"
                              % posting.get("id", "?"))
     os.makedirs(SITE, exist_ok=True)
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
