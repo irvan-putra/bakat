@@ -109,6 +109,7 @@ PAGE = """<!doctype html>
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,system-ui,"Segoe UI",roboto,sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 80px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1{font-size:1.6rem;letter-spacing:-.02em}
+h1 small{font-size:.62em;letter-spacing:0;color:var(--dim);font-weight:400;white-space:nowrap}
 .sub{color:var(--dim);margin:.2rem 0 1rem;font-size:.95rem}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 .5rem}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;padding:5px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
@@ -135,6 +136,7 @@ footer a{color:var(--accent2);text-decoration:none}
 @media (max-width:640px){
 body{padding:10px 12px 60px;line-height:1.4}
 h1{font-size:1.3rem}
+h1 small{font-size:.62em}
 .sub{font-size:.8rem;margin:.1rem 0 .5rem}
 .chips{gap:5px;margin:0 0 .4rem;flex-wrap:wrap;overflow:visible}
 .chip{padding:3px 10px;font-size:.76rem;white-space:nowrap;flex:none}
@@ -146,7 +148,7 @@ h1{font-size:1.3rem}
 </style>
 </head>
 <body>
-<h1>bakat</h1>
+<h1>bakat <small>(talent in Indonesian)</small></h1>
 <p class="sub">public listing where to apply for your talent - each one links back to where it came from.</p>
 <div class="chips" id="tabs">__TABS__</div>
 __LEGEND__
