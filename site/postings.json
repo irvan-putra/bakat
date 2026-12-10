@@ -83,6 +83,28 @@
       "seen": "2026-12-10",
       "closes": "2027-03-30",
       "note": "mentoring organizations apply 18 January-2 February 2027; contributors apply 15-30 March 2027 at 18:00 UTC. the post calls contributors beginners in open source development, does not limit it to students, and gives no stipend amount or place."
+    },
+    {
+      "id": "openssf-lfx-mentorship-2027",
+      "org": "OpenSSF (LFX Mentorship)",
+      "headline": "twelve-week mentored open source security project with a stipend, nine projects, applications close 17 December 2026",
+      "type": "funding",
+      "audiences": [
+        "engineers",
+        "security",
+        "students"
+      ],
+      "where": "online (the post names no place)",
+      "kind": "mentored open source program",
+      "apply_url": "https://mentorship.linuxfoundation.org/programs/9dc1e480-3d48-4544-b38c-d3ced591489e",
+      "apply_label": "apply for the BOMHort project",
+      "source_url": "https://www.linkedin.com/posts/ahlem-jaouadi_openssf-opensource-supplychainsecurity-share-7536464200358023168-MQhx/",
+      "source_label": "LinkedIn post by Ahlem JAOUADI, 2026-12-09",
+      "source_note": "shared with Irvan 2026-12-10; the post's application link opens the LFX Mentorship page for one of the nine projects (BOMHort Dependency Intelligence), which showed Accepting Applications and Applications close Dec 17, 2026 when checked on 2026-12-10",
+      "posted": "2026-12-09",
+      "seen": "2026-12-10",
+      "closes": "2026-12-17",
+      "note": "The post says nine projects and a 12-week term from 18 January to 9 April; the page it links to shows one project, a Winter 2026 term and a stipend set by the mentee's location. Apply to a project, not to the post."
     }
   ],
   "types": [
