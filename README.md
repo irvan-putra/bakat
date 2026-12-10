@@ -113,11 +113,13 @@ to a type in `types`; the page prints it under the chips.
 
 ## honest limits
 
-- **one source, one entry so far.** the first entry (2026-12-09) is the iCCom
-  referral program: iCCom collects CVs and refers candidates to its partner
-  companies, so those roles belong to the partners, not to iCCom.
-- **only the job type has a listing.** cfp, ctf, hackathon, scholarship, project
-  funding, paid open source and bug bounty are empty until a real source is
+- **two entries so far, each from one source.** the first (2026-12-09) is the
+  iCCom referral program: iCCom collects CVs and refers candidates to its
+  partner companies, so those roles belong to the partners, not to iCCom. the
+  second (2026-12-10) is Google Summer of Code 2027, from Google's own
+  announcement.
+- **job and paid open source have a listing.** cfp, ctf, hackathon,
+  scholarship, project funding and bug bounty are empty until a real source is
   added. no example listings are made up to fill them.
 - **best effort.** a posting that is not shared with Irvan does not appear. this
   is a personal list, not a job board with coverage.
