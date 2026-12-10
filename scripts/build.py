@@ -86,8 +86,8 @@ def render(data):
         for a in audiences
     )
     type_chips = "".join(
-        '<button class="chip%s" data-type="%s">%s</button>'
-        % (" on" if t["id"] == "job" else "", esc(t["id"]), esc(t["label"]))
+        '<button class="chip" data-type="%s">%s</button>'
+        % (esc(t["id"]), esc(t["label"]))
         for t in types
     )
     legend = "".join(
@@ -187,7 +187,7 @@ __CARDS__
   var empty = document.getElementById('empty');
   var cards = [].slice.call(list.querySelectorAll('.ev'));
   var selectedAudience = '';
-  var selectedType = 'job';
+  var selectedType = '';
   function apply(){
     var shown = 0;
     cards.forEach(function(c){
