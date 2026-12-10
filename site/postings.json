@@ -1,5 +1,5 @@
 {
-  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles and audience (for jobs) and its `type` (job, cfp, ctf, hackathon, scholarship, project funding, paid open source or bug bounty).",
+  "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles and audience (for jobs) and its `type` (job, cfp, ctf, hackathon, scholarship, funding or bug bounty).",
   "checked": "2026-12-10",
   "audiences": [
     {
@@ -67,7 +67,7 @@
       "id": "gsoc-2027",
       "org": "Google Summer of Code",
       "headline": "mentored open source projects over three months, contributor applications open 15-30 March 2027",
-      "type": "paid-open-source",
+      "type": "funding",
       "audiences": [
         "engineers",
         "students"
@@ -88,43 +88,34 @@
   "types": [
     {
       "id": "job",
-      "label": "job",
-      "gloss": "paid work in a role; the audience chips narrow jobs by field or student eligibility."
+      "label": "job"
     },
     {
       "id": "cfp",
       "label": "cfp",
-      "gloss": "call for papers: an open invitation to send a talk, workshop or proposal to an event or a publication."
+      "gloss": "call for papers: invitation to propose something for event/publication."
     },
     {
       "id": "ctf",
       "label": "ctf",
-      "gloss": "capture the flag: a security competition where you hunt for planted flaws and collect flags for points."
+      "gloss": "capture the flag: competition to hunt for planted flaws."
     },
     {
       "id": "hackathon",
-      "label": "hackathon",
-      "gloss": "a time-limited event where people build a project, often in teams."
+      "label": "hackathon"
     },
     {
       "id": "scholarship",
-      "label": "scholarship / beasiswa",
-      "gloss": "financial support for a student’s education or study."
+      "label": "scholarship"
     },
     {
-      "id": "project-funding",
-      "label": "grant / project funding",
-      "gloss": "money or a grant to support a project."
-    },
-    {
-      "id": "paid-open-source",
-      "label": "paid open source",
-      "gloss": "open-source programs that pay contributors a stipend, such as GSoC."
+      "id": "funding",
+      "label": "funding"
     },
     {
       "id": "bug-bounty",
       "label": "bug bounty",
-      "gloss": "a security program that rewards valid vulnerability reports."
+      "gloss": "rewards valid vulnerability reports."
     }
   ]
 }

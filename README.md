@@ -5,8 +5,8 @@ type filters say what kind of opportunity it is. every entry links back to its
 source.
 
 live site: https://vanipy.com/bakat/ (audience chips: engineers · data ·
-security · students; type chips: job · cfp · ctf · hackathon · scholarship / beasiswa ·
-grant / project funding · paid open source · bug bounty)
+security · students; type chips: job · cfp · ctf · hackathon · scholarship ·
+funding · bug bounty)
 
 bakat is a list, not a recruiter or an events desk. it gathers postings that
 people and communities publish publicly, keeps the source link next to every
@@ -18,22 +18,14 @@ organiser.
 
 The first row narrows by audience: **engineers**, **data**, **security** and
 **students**. The second row narrows by opportunity type: **job**, **cfp**,
-**ctf**, **hackathon**, **scholarship / beasiswa**, **grant / project funding**,
-**paid open source** and **bug bounty**. Selecting one from each row combines the filters;
+**ctf**, **hackathon**, **scholarship**, **funding** and **bug bounty**. Selecting one from each row combines the filters;
 select the same chip again to clear it. The glosses under the chips explain the
 acronyms and less familiar types.
 
-- **cfp** - call for papers: an open invitation to send a talk, workshop or
-  proposal to an event or a publication.
-- **ctf** - capture the flag: a security competition where you hunt for planted
-  flaws and collect flags for points.
-- **hackathon** - a time-limited event where people build a project, often in
-  teams.
-- **scholarship / beasiswa** - financial support for a student's education or study.
-- **grant / project funding** - money to support a project.
-- **paid open source** - open-source programs that pay contributors a stipend,
-  such as GSoC.
-- **bug bounty** - a security program that rewards valid vulnerability reports.
+- **cfp** - call for papers: invitation to propose something for
+  event/publication.
+- **ctf** - capture the flag: competition to hunt for planted flaws.
+- **bug bounty** - rewards valid vulnerability reports.
 
 When a selected audience/type combination has no matching listings, the page
 says so. bakat only lists opportunities it has actually seen, so empty filters
@@ -105,7 +97,7 @@ filter can still narrow them. `closes` is the deadline that matters:
 ```
 
 Every posting type must be an id in `types` (`job`, `cfp`, `ctf`, `hackathon`,
-`scholarship`, `project-funding`, `paid-open-source`, `bug-bounty`). Every role
+`scholarship`, `funding`, `bug-bounty`). Every role
 audience and non-job `audiences` entry must be an id in the audience list
 (`engineers`, `data`, `security`, `students`). A job needs at least one role with an audience. A non-job opportunity needs
 an `audiences` list so it can be filtered within the audience row. Add a gloss
@@ -118,9 +110,8 @@ to a type in `types`; the page prints it under the chips.
   partner companies, so those roles belong to the partners, not to iCCom. the
   second (2026-12-10) is Google Summer of Code 2027, from Google's own
   announcement.
-- **job and paid open source have a listing.** cfp, ctf, hackathon,
-  scholarship, project funding and bug bounty are empty until a real source is
-  added. no example listings are made up to fill them.
+- **job and funding have a listing.** cfp, ctf, hackathon, scholarship and bug
+  bounty are empty until a real source is added. no example listings are made up to fill them.
 - **best effort.** a posting that is not shared with Irvan does not appear. this
   is a personal list, not a job board with coverage.
 - **audience mapping is a judgment call.** which audience an opportunity belongs
