@@ -1,6 +1,6 @@
 {
   "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles and audience (for jobs) and its `type` (job, cfp, ctf, hackathon, scholarship, project funding, paid open source or bug bounty).",
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "audiences": [
     {
       "id": "engineers",
@@ -62,6 +62,27 @@
       "closes": null,
       "note": "iCCom collects CVs and refers candidates to its partner companies, so the roles belong to those partners, not to iCCom itself. The post gives no closing date, and the apply form asks for a Google sign-in before it shows the questions.",
       "type": "job"
+    },
+    {
+      "id": "gsoc-2027",
+      "org": "Google Summer of Code",
+      "headline": "mentored open source projects over three months, contributor applications open 15-30 March 2027",
+      "type": "paid-open-source",
+      "audiences": [
+        "engineers",
+        "students"
+      ],
+      "where": "online (the post names no place)",
+      "kind": "open source contributor program",
+      "apply_url": "https://g.co/gsoc",
+      "apply_label": "see the gsoc site",
+      "source_url": "https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html",
+      "source_label": "Google Open Source Blog, 2026-12-09",
+      "source_note": "posted 2026-12-09 (the post is dated Wednesday, December 9, 2026); shared with irvan 2026-12-10",
+      "posted": "2026-12-09",
+      "seen": "2026-12-10",
+      "closes": "2027-03-30",
+      "note": "mentoring organizations apply 18 January-2 February 2027; contributors apply 15-30 March 2027 at 18:00 UTC. the post calls contributors beginners in open source development, does not limit it to students, and gives no stipend amount or place."
     }
   ],
   "types": [
