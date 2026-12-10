@@ -168,7 +168,6 @@ h1 small{font-size:.62em}
 <div class="chips" id="audiences">__AUDIENCE_CHIPS__</div>
 <p class="filter-label">type</p>
 <div class="chips" id="types">__TYPE_CHIPS__</div>
-<p class="filter-help">choose one chip from either row to filter, or one in each row to combine. tap a selected chip again to clear it.</p>
 __LEGEND__
 <div id="list">
 __CARDS__

@@ -57,9 +57,8 @@ h1 small{font-size:.62em}
 <p class="filter-label">audience</p>
 <div class="chips" id="audiences"><button class="chip" data-aud="engineers">engineers</button><button class="chip" data-aud="data">data</button><button class="chip" data-aud="security">security</button><button class="chip" data-aud="students">students</button></div>
 <p class="filter-label">type</p>
-<div class="chips" id="types"><button class="chip" data-type="job">job</button><button class="chip" data-type="cfp">cfp</button><button class="chip" data-type="ctf">ctf</button><button class="chip" data-type="hackathon">hackathon</button><button class="chip" data-type="scholarship">scholarship / beasiswa</button><button class="chip" data-type="project-funding">grant / project funding</button><button class="chip" data-type="paid-open-source">paid open source</button><button class="chip" data-type="bug-bounty">bug bounty</button></div>
-<p class="filter-help">choose one chip from either row to filter, or one in each row to combine. tap a selected chip again to clear it.</p>
-<div class="legend"><p><b>job</b> - paid work in a role; the audience chips narrow jobs by field or student eligibility.</p><p><b>cfp</b> - call for papers: an open invitation to send a talk, workshop or proposal to an event or a publication.</p><p><b>ctf</b> - capture the flag: a security competition where you hunt for planted flaws and collect flags for points.</p><p><b>hackathon</b> - a time-limited event where people build a project, often in teams.</p><p><b>scholarship / beasiswa</b> - financial support for a student’s education or study.</p><p><b>grant / project funding</b> - money or a grant to support a project.</p><p><b>paid open source</b> - open-source programs that pay contributors a stipend, such as GSoC.</p><p><b>bug bounty</b> - a security program that rewards valid vulnerability reports.</p></div>
+<div class="chips" id="types"><button class="chip" data-type="job">job</button><button class="chip" data-type="cfp">cfp</button><button class="chip" data-type="ctf">ctf</button><button class="chip" data-type="hackathon">hackathon</button><button class="chip" data-type="scholarship">scholarship</button><button class="chip" data-type="funding">funding</button><button class="chip" data-type="bug-bounty">bug bounty</button></div>
+<div class="legend"><p><b>cfp</b> - call for papers: invitation to propose something for event/publication.</p><p><b>ctf</b> - capture the flag: competition to hunt for planted flaws.</p><p><b>bug bounty</b> - rewards valid vulnerability reports.</p></div>
 <div id="list">
 
 <article class="ev" data-aud="data engineers security students" data-type="job">
@@ -76,7 +75,7 @@ h1 small{font-size:.62em}
   </div>
 </article>
 
-<article class="ev" data-aud="engineers students" data-type="paid-open-source">
+<article class="ev" data-aud="engineers students" data-type="funding">
   <div class="b">
     <div class="t">mentored open source projects over three months, contributor applications open 15-30 March 2027</div>
     <div class="m">Google Summer of Code &middot; open source contributor program &middot; online (the post names no place) <span class="tag">closes 2027-03-30</span></div>
