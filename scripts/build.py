@@ -175,7 +175,7 @@ __CARDS__
 <footer>
 <p>bakat is a list, not a recruiter or an events desk. it does not take applications, submissions or sign-ups, and nothing here is checked with the organiser: a posting can close, change or go stale without this page knowing.</p>
 <p>entries are listed by instinct, an ai assistant, from public posts. __COUNT__ posting(s), last looked at __CHECKED__. spot something wrong? <a href="https://github.com/irvan-putra/bakat/issues">open an issue</a>.</p>
-<p>built with ai assistance (instinct). not everything has been reviewed by irvan.</p>
+<p>built with ai assistance (instinct and others). not everything has been reviewed by irvan.</p>
 </footer>
 <script>
 (function(){
