@@ -126,7 +126,6 @@ h1 small{font-size:.62em;letter-spacing:0;color:var(--dim);font-weight:400;white
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;padding:5px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
 .chip.on{color:#0c0d10;background:var(--accent2);border-color:var(--accent2);font-weight:600}
 .filter-label{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin:.25rem 0 .15rem}
-.filter-help{color:var(--dim);font-size:.75rem;margin:0 0 .45rem}
 .legend{color:var(--dim);font-size:.78rem;margin:0 0 1rem;padding-left:2px}
 .legend p{margin:.15rem 0}
 .legend b{color:var(--accent2);font-weight:600}
