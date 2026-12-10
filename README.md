@@ -105,13 +105,17 @@ to a type in `types`; the page prints it under the chips.
 
 ## honest limits
 
-- **two entries so far, each from one source.** the first (2026-12-09) is the
+- **three entries so far, each from one source.** the first (2026-12-09) is the
   iCCom referral program: iCCom collects CVs and refers candidates to its
   partner companies, so those roles belong to the partners, not to iCCom. the
   second (2026-12-10) is Google Summer of Code 2027, from Google's own
-  announcement.
+  announcement. the third (2026-12-10) is the OpenSSF LFX mentorship, shared as
+  a LinkedIn post; its application link opens one of the nine projects, and the
+  closing date comes from the program page, not the post.
 - **job and funding have a listing.** cfp, ctf, hackathon, scholarship and bug
   bounty are empty until a real source is added. no example listings are made up to fill them.
+  the mentorship sits under funding because it pays a stipend, the same reason
+  Summer of Code does; scholarship stays empty.
 - **best effort.** a posting that is not shared with Irvan does not appear. this
   is a personal list, not a job board with coverage.
 - **audience mapping is a judgment call.** which audience an opportunity belongs
