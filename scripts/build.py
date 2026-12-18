@@ -104,7 +104,7 @@ def render(data):
     page = page.replace("__LEGEND__", legend_html)
     page = page.replace("__CARDS__", cards)
     page = page.replace("__COUNT__", str(len(postings)))
-    page = page.replace("__CHECKED__", esc(data.get("checked", "")))
+    page = page.replace("__UPDATED__", esc(data.get("updated", "")))
     return page
 
 
@@ -174,7 +174,7 @@ __CARDS__
 <div class="empty" id="empty" hidden>nothing listed here yet. bakat only lists opportunities it has actually seen; no listings match these filters.</div>
 <footer>
 <p>bakat is a list, not a recruiter or an events desk. it does not take applications, submissions or sign-ups, and nothing here is checked with the organiser: a posting can close, change or go stale without this page knowing.</p>
-<p>entries are listed by instinct, an ai assistant, from public posts. __COUNT__ posting(s), last looked at __CHECKED__. spot something wrong? <a href="https://github.com/irvan-putra/bakat/issues">open an issue</a>.</p>
+<p>entries are listed by instinct, an ai assistant, from public posts. __COUNT__ posting(s), page updated __UPDATED__; each entry shows the date it was seen. spot something wrong? <a href="https://github.com/irvan-putra/bakat/issues">open an issue</a>.</p>
 <p>built with ai assistance (instinct and others). not everything has been reviewed by irvan.</p>
 </footer>
 <script>

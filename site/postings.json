@@ -1,6 +1,6 @@
 {
   "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles and audience (for jobs) and its `type` (job, cfp, ctf, hackathon, scholarship, funding or bug bounty).",
-  "checked": "2026-12-18",
+  "updated": "2026-12-18",
   "audiences": [
     {
       "id": "engineers",
