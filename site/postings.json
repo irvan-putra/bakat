@@ -1,6 +1,6 @@
 {
   "comment": "Every posting on the bakat page, one object per public posting. The apply link always points at the source's own form or page - bakat never takes an application. Add a posting by editing this file (a pull request is enough); scripts/build.py renders site/index.html from it. A posting belongs to a tab through its roles and audience (for jobs) and its `type` (job, cfp, ctf, hackathon, scholarship, funding or bug bounty).",
-  "checked": "2026-12-10",
+  "checked": "2026-12-18",
   "audiences": [
     {
       "id": "engineers",
@@ -105,6 +105,49 @@
       "seen": "2026-12-10",
       "closes": "2026-12-17",
       "note": "The post says nine projects and a 12-week term from 18 January to 9 April; the page it links to shows one project, a Winter 2026 term and a stipend set by the mentee's location. Apply to a project, not to the post."
+    },
+    {
+      "id": "scopely-careers-2026-12",
+      "org": "Scopely",
+      "headline": "game studio roles across its studios, all listed on one careers search",
+      "roles": [
+        {
+          "name": "Software Engineer",
+          "audience": "engineers"
+        },
+        {
+          "name": "Client Engineer (Unity)",
+          "audience": "engineers"
+        },
+        {
+          "name": "Analytics Engineer",
+          "audience": "data"
+        },
+        {
+          "name": "Data Analyst",
+          "audience": "data"
+        },
+        {
+          "name": "Security Engineer",
+          "audience": "security"
+        },
+        {
+          "name": "Intern (art, game design)",
+          "audience": "students"
+        }
+      ],
+      "where": "its studios in Spain, Japan, India, China, Mexico, Canada, the US and Europe (no role in Indonesia)",
+      "kind": "careers search",
+      "apply_url": "https://careers.scopely.com/us/en/search-results?s=1",
+      "apply_label": "see the openings",
+      "source_url": "https://careers.scopely.com/us/en/search-results?s=1",
+      "source_label": "the careers search Irvan sent, 2026-12-18",
+      "source_note": "sent by Irvan 2026-12-18; it is a search over every Scopely opening, not one posting",
+      "posted": null,
+      "seen": "2026-12-18",
+      "closes": null,
+      "note": "the search listed 151 openings when checked on 2026-12-18, most of them in Barcelona, Tokyo and Bangalore, and none in Indonesia. roles are on-site or hybrid, the board gives no closing date, and the count and the roles change as postings open and close.",
+      "type": "job"
     }
   ],
   "types": [
