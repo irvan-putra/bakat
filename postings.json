@@ -87,7 +87,7 @@
     {
       "id": "openssf-lfx-mentorship-2027",
       "org": "OpenSSF (LFX Mentorship)",
-      "headline": "twelve-week mentored open source security project with a stipend, nine projects, applications close 17 December 2026",
+      "headline": "twelve-week mentored open source security project with a stipend, nine projects; the Winter-Spring 2027 window closed 17 December 2026 and the next one is not announced",
       "type": "funding",
       "audiences": [
         "engineers",
@@ -97,14 +97,14 @@
       "where": "online (the post names no place)",
       "kind": "mentored open source program",
       "apply_url": "https://mentorship.linuxfoundation.org/programs/9dc1e480-3d48-4544-b38c-d3ced591489e",
-      "apply_label": "apply for the BOMHort project",
+      "apply_label": "see the BOMHort project",
       "source_url": "https://www.linkedin.com/posts/ahlem-jaouadi_openssf-opensource-supplychainsecurity-share-7536464200358023168-MQhx/",
       "source_label": "LinkedIn post by Ahlem JAOUADI, 2026-12-09",
-      "source_note": "shared with Irvan 2026-12-10; the post's application link opens the LFX Mentorship page for one of the nine projects (BOMHort Dependency Intelligence), which showed Accepting Applications and Applications close Dec 17, 2026 when checked on 2026-12-10",
+      "source_note": "shared with Irvan 2026-12-10; the post's application link opens the LFX Mentorship page for one of the nine projects (BOMHort Dependency Intelligence). checked again 2026-12-18: LFX's page still showed Accepting Applications with a 17 December 2026 closing date",
       "posted": "2026-12-09",
-      "seen": "2026-12-10",
-      "closes": "2026-12-17",
-      "note": "The post says nine projects and a 12-week term from 18 January to 9 April; the page it links to shows one project, a Winter 2026 term and a stipend set by the mentee's location. Apply to a project, not to the post."
+      "seen": "2026-12-18",
+      "closes": null,
+      "note": "the last window ran 4 to 17 December 2026 for a term from 18 January to 9 April 2027. LFX publishes no forward schedule - each program page lists its own term dates - and OpenSSF has not announced the next cycle: the last three opened applications on 8 May 2025, 24 March 2026 and 4 December 2026, so the next is likely around March to May 2027, as a pattern rather than a date."
     },
     {
       "id": "scopely-careers-2026-12",

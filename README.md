@@ -111,7 +111,10 @@ to a type in `types`; the page prints it under the chips.
   second (2026-12-10) is Google Summer of Code 2027, from Google's own
   announcement. the third (2026-12-10) is the OpenSSF LFX mentorship, shared as
   a LinkedIn post; its application link opens one of the nine projects, and the
-  closing date comes from the program page, not the post. the fourth
+  closing date comes from the program page, not the post. that window closed on
+  17 December 2026, so the card now says the next cycle is not announced and
+  gives the dates the last three opened, instead of carrying a deadline that
+  has passed. the fourth
   (2026-12-18) is Scopely's careers search, which Irvan sent as one link: it is
   a search over every Scopely opening rather than a single posting, so the
   entry names the kinds of role on it and says how many openings it listed when
