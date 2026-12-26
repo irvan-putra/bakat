@@ -136,6 +136,10 @@ to a type in `types`; the page prints it under the chips.
 
 AGPL-3.0. see LICENSE.
 
+## Roadmap
+
+- The listing page's filter is measured in a browser: `tools/coverage.mjs` loads `site/`, presses the audience and type chips, and prints the ranges the page actually runs (21 of 23 today). The empty-state message and the role-level show/hide inside a card are the two ranges it misses. [#1](https://github.com/irvan-putra/bakat/issues/1)
+
 ---
 
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
