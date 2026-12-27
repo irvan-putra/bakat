@@ -139,6 +139,7 @@ AGPL-3.0. see LICENSE.
 ## Roadmap
 
 - The listing page's filter is measured in a browser: `tools/coverage.mjs` loads `site/`, presses the audience and type chips, and prints the ranges the page actually runs (21 of 23 today). The empty-state message and the role-level show/hide inside a card are the two ranges it misses. [#1](https://github.com/irvan-putra/bakat/issues/1)
+- [Mutation testing: mutmut, the gate and the first measurement](https://github.com/irvan-putra/bakat/issues/2)
 
 ---
 
